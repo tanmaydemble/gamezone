@@ -1,0 +1,20 @@
+# Render blueprint for the socket server. The client is a static/SSR Next app and
+# goes to Vercel instead — see the Deploying section of the README.
+#
+# Render injects PORT itself; the server already reads it. CLIENT_ORIGIN has to be
+# set by hand because it's the Vercel URL, which doesn't exist until the client is
+# deployed. It accepts a comma-separated list, so add preview domains there too.
+services:
+  - type: web
+    name: gamezone-server
+    runtime: node
+    plan: free
+    # Installed from the repo root so npm workspaces links @gamezone/shared.
+    buildCommand: npm ci
+    startCommand: npm start -w @gamezone/server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CLIENT_ORIGIN
+        sync: false

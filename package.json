@@ -1,0 +1,27 @@
+{
+  "name": "gamezone",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Play Sequence (and later Catan/Uno) online with friends.",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev -w @gamezone/server",
+    "dev:client": "npm run dev -w @gamezone/client",
+    "dev:lan": "node scripts/dev-lan.mjs",
+    "build": "npm run build -w @gamezone/client",
+    "test": "npm run test -w @gamezone/shared && npm run test -w @gamezone/server",
+    "typecheck": "npm run typecheck -w @gamezone/shared && npm run typecheck -w @gamezone/server && npm run typecheck -w @gamezone/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
